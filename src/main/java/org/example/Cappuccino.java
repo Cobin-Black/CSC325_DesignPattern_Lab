@@ -13,7 +13,7 @@ public class Cappuccino extends Beverage
 
     @Override
     public void specifics() {
-        System.out.println((iced ? "Iced" : "Hot") + " " + name);
+        System.out.println(name);
         System.out.println("  Size: " + size);
         System.out.println("  Shots: " + shots);
         System.out.println("  Milk: " + milk);
