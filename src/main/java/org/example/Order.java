@@ -5,7 +5,7 @@ public class Order {
         //iced only gets used as an input for drinks that can be iced
         switch (type) {
             case "Coffee":     return new Coffee.Builder(size, milk, sweetener, iced).shots(shots).build();
-            case "Latte":      return new Latte();
+            case "Latte":      return new Latte.Builder(size, milk, sweetener, iced).shots(shots).build();
             case "Cappuccino": return new Cappuccino.Builder(size, milk, sweetener).shots(shots).build();
             case "Tea":        return new Tea(iced);
             default:           return null;
