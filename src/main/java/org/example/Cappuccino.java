@@ -27,16 +27,14 @@ public class Cappuccino extends Beverage
         private final String size;
         private final String milk;
         private final String sweetener;
-        private final boolean iced;
 
         // Optional field
         private int shots = 0;
 
-        public Builder(String size, String milk, String sweetener, boolean iced) {
+        public Builder(String size, String milk, String sweetener) {
             this.size = size;
             this.milk = milk;
             this.sweetener = sweetener;
-            this.iced = iced;
         }
 
         public Cappuccino.Builder shots(int shots) {
