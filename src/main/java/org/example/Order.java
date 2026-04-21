@@ -7,7 +7,7 @@ public class Order {
             case "Coffee":     return new Coffee.Builder(size, milk, sweetener, iced).shots(shots).build();
             case "Latte":      return new Latte.Builder(size, milk, sweetener, iced).shots(shots).build();
             case "Cappuccino": return new Cappuccino.Builder(size, milk, sweetener).shots(shots).build();
-            case "Tea":        return new Tea(iced);
+            case "Tea":        return new Tea.Builder(size, milk, sweetener, iced).shots(shots).build();
             default:           return null;
         }
     }
