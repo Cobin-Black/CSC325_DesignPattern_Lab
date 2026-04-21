@@ -3,13 +3,11 @@ package org.example;
 public class Cappuccino extends Beverage
 {
     private final int shots;
-    private final boolean iced;
 
     public Cappuccino(Cappuccino.Builder builder) {
         super("Cappuccino", builder.size, builder.milk, builder.sweetener);
 
         this.shots = builder.shots;
-        this.iced = builder.iced;
     }
 
 
