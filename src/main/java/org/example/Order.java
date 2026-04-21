@@ -1,16 +1,14 @@
 package org.example;
 
-public class Order
-{
-public void getOrder(String str){
-
-     switch (str){
-        case "Coffee":
-        case "Latte":
-        case "Cappuccino":
-        case "Tea": return new LedTV();
-        case "LCD": return new LCDTV();
-        case "PLASMA": return new PlasmaTV();
-        default: return new CRTTV();
+public class Order {
+    public Drink getOrder(String type, boolean iced) {
+        //iced only gets used as an input for drinks that can be iced
+        switch (type) {
+            case "Coffee":     return new Coffee(iced);
+            case "Latte":      return new Latte(iced);
+            case "Cappuccino": return new Cappuccino();
+            case "Tea":        return new Tea(iced);
+            default:           return null;
+        }
     }
-}}
+}
