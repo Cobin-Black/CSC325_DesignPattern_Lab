@@ -1,16 +1,15 @@
 package org.example;
 
 public class Coffee extends Beverage {
-    private int shots;
-    private boolean iced;
+    private final int shots;
+    private final boolean iced;
 
-    public Coffee(boolean iced) {
-        this.iced = iced;
+    public Coffee(Builder builder) {
+        super("Coffee", builder.size, builder.milk, builder.sweetener);
+
+        this.shots = builder.shots;
+        this.iced = builder.iced;
     }
-
-    public void setShots(int shots) { this.shots = shots; }
-    public int getShots() { return shots; }
-    public boolean isIced() { return iced; }
 
     @Override
     public void specifics() {
@@ -20,4 +19,30 @@ public class Coffee extends Beverage {
         System.out.println("  Milk: " + milk);
         System.out.println("  Sweetener: " + sweetener);
     }
+
+    public static class Builder {
+        // Required fields
+        private final String size;
+        private final String milk;
+        private final String sweetener;
+        private final boolean iced;
+
+        // Optional field
+        private int shots = 0;
+
+        public Builder(String size, String milk, String sweetener, boolean iced) {
+            this.size = size;
+            this.milk = milk;
+            this.sweetener = sweetener;
+            this.iced = iced;
+        }
+
+        public Builder shots(int shots) {
+            this.shots = shots;
+            return this;
+        }
+
+        public Coffee build() {
+            return new Coffee(this);
+        }
 }
